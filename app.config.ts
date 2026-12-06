@@ -13,17 +13,14 @@ try {
 }
 
 const IS_DEV = process.env.APP_VARIANT === 'development';
-const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
 
 const getAppName = () => {
   if (IS_DEV) return 'Reminder (Dev)';
-  if (IS_PREVIEW) return 'Reminder (Preview)';
   return 'Reminder';
 };
 
 const getBundleId = () => {
   if (IS_DEV) return 'com.salasaiet.reminder.dev';
-  if (IS_PREVIEW) return 'com.salasaiet.reminder.preview';
   return 'com.salasaiet.reminder';
 };
 
