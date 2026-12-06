@@ -22,6 +22,13 @@ const getAppName = () => {
   return 'Reminder';
 };
 
+// Sent with each remote log row as `app_variant`, so internal and production logs can be told apart.
+const getAppVariant = (): 'development' | 'internal' | 'production' => {
+  if (IS_DEV) return 'development';
+  if (IS_INTERNAL) return 'internal';
+  return 'production';
+};
+
 const getBundleId = () => {
   if (IS_DEV) return 'com.salasaiet.reminder.dev';
   return 'com.salasaiet.reminder';
@@ -89,6 +96,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     commitHash,
+    appVariant: getAppVariant(),
     router: {
       origin: false,
     },
