@@ -13,9 +13,12 @@ try {
 }
 
 const IS_DEV = process.env.APP_VARIANT === 'development';
+// Internal testing build: same package as production, own name, never takes OTA updates.
+const IS_INTERNAL = process.env.APP_VARIANT === 'internal';
 
 const getAppName = () => {
   if (IS_DEV) return 'Reminder (Dev)';
+  if (IS_INTERNAL) return 'Reminder (Tester)';
   return 'Reminder';
 };
 
@@ -112,5 +115,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   runtimeVersion: { policy: 'fingerprint' },
   updates: {
     url: 'https://u.expo.dev/4f89f60c-f7fa-4e13-97c3-bb74260287e8',
+    ...(IS_INTERNAL && { enabled: false }),
   },
 });

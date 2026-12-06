@@ -20,6 +20,16 @@
       "android": {
         "buildType": "app-bundle"
       }
+    },
+    "internal": {
+      "autoIncrement": true,
+      "environment": "production",
+      "env": {
+        "APP_VARIANT": "internal"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     }
   },
   "submit": {
