@@ -1,0 +1,23 @@
+name: Upload to Google Play
+description: >
+  Uploads an Android app bundle to Google Play with `eas submit`, using the track and release
+  status of the given submit profile in eas.json and the service account key stored on EAS. Waits
+  for the submission, so a failed upload fails the job. Run setup-eas first.
+
+inputs:
+  profile:
+    description: EAS submit profile (e.g. internal, production)
+    required: true
+  path:
+    description: Path of the .aab to upload
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Submit to Google Play
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.profile }}
+        AAB_PATH: ${{ inputs.path }}
+      run: eas submit --platform android --profile "$PROFILE" --path "$AAB_PATH" --non-interactive
