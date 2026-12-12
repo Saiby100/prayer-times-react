@@ -105,4 +105,6 @@ See [CLAUDE.md](CLAUDE.md) for architecture notes and code conventions.
 
 ### Build and release
 
-Builds run on [EAS Build](https://docs.expo.dev/build/introduction/), driven by workflows in `.github/workflows/`: production Android (AAB) builds, dev builds, OTA updates via `eas update`, and a submit job that uploads the latest Android build to the Google Play internal testing track. On push to `main`, CI compares the native fingerprint against existing production builds: JS-only changes ship as an OTA update, and native changes (dependencies, plugins, config assets) trigger a new build instead.
+Builds run on [EAS Build](https://docs.expo.dev/build/introduction/), driven by workflows in `.github/workflows/`: production Android (AAB) builds, dev builds, OTA updates via `eas update`, and a manual submit job that uploads the latest production build to the Google Play alpha track as a draft. On push to `main`, CI compares the native fingerprint against existing production builds: JS-only changes ship as an OTA update, and native changes (dependencies, plugins, config assets) trigger a new build instead.
+
+On every push to `develop`, an internal build ("Reminder (Tester)", same package, no OTA updates) is built on the GitHub runner and rolled out on the Google Play internal testing track. Every PR into `develop` needs a [changeset](.changeset/README.md).
