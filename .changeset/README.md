@@ -9,6 +9,14 @@ npx changeset          # pick the bump, write a one-line summary for the changel
 npx changeset --empty  # chores with nothing for users (CI, docs, refactors)
 ```
 
+Changelog entries link the PR that added each changeset and its author
+(`@changesets/changelog-github`). It looks them up on GitHub, so `changeset version` needs a
+token; run it locally as:
+
+```bash
+GITHUB_TOKEN=$(gh auth token) npx changeset version
+```
+
 ## Bump rules
 
 - **patch** — fixes and small tweaks
