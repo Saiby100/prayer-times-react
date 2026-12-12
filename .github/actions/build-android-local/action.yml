@@ -1,0 +1,35 @@
+name: Build Android locally
+description: >
+  Builds an Android app bundle on the runner with `eas build --local`. Signing credentials and the
+  version code come from EAS. Run setup-eas first. The repo is public: never add debug logging,
+  EAS_LOCAL_BUILD_SKIP_CLEANUP or an artifact upload of the build folder or the .aab, so the
+  keystore never leaves the runner.
+
+inputs:
+  profile:
+    description: EAS build profile (e.g. internal, production)
+    required: true
+
+outputs:
+  path:
+    description: Path of the built .aab
+    value: ${{ steps.build.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: 17
+
+    - name: Build
+      id: build
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.profile }}
+      run: |
+        OUTPUT="$RUNNER_TEMP/$PROFILE.aab"
+        eas build --local --platform android --profile "$PROFILE" --non-interactive --output "$OUTPUT"
+        echo "path=$OUTPUT" >> "$GITHUB_OUTPUT"

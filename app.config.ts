@@ -13,17 +13,24 @@ try {
 }
 
 const IS_DEV = process.env.APP_VARIANT === 'development';
-const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
+// Internal testing build: same package as production, own name, never takes OTA updates.
+const IS_INTERNAL = process.env.APP_VARIANT === 'internal';
 
 const getAppName = () => {
   if (IS_DEV) return 'Reminder (Dev)';
-  if (IS_PREVIEW) return 'Reminder (Preview)';
+  if (IS_INTERNAL) return 'Reminder (Tester)';
   return 'Reminder';
+};
+
+// Sent with each remote log row as `app_variant`, so internal and production logs can be told apart.
+const getAppVariant = (): 'development' | 'internal' | 'production' => {
+  if (IS_DEV) return 'development';
+  if (IS_INTERNAL) return 'internal';
+  return 'production';
 };
 
 const getBundleId = () => {
   if (IS_DEV) return 'com.salasaiet.reminder.dev';
-  if (IS_PREVIEW) return 'com.salasaiet.reminder.preview';
   return 'com.salasaiet.reminder';
 };
 
@@ -89,6 +96,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     commitHash,
+    appVariant: getAppVariant(),
     router: {
       origin: false,
     },
@@ -115,5 +123,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   runtimeVersion: { policy: 'fingerprint' },
   updates: {
     url: 'https://u.expo.dev/4f89f60c-f7fa-4e13-97c3-bb74260287e8',
+    ...(IS_INTERNAL && { enabled: false }),
   },
 });
